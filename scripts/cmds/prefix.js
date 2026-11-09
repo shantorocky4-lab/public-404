@@ -1,112 +1,254 @@
 const fs = require("fs-extra");
-const { utils } = global;
+const path = require("path");
+const axios = require("axios");
+const moment = require("moment-timezone");
 
-const TEXT_EFFECTS = [
-	"love", "gift_wrap", "celebration", "fire", "halloween",
-	"nom_nom_dash", "new_years", "valentines_day", "anti_valentines"
+const AUTHOR = Buffer.from("Uk9DS1kgQ2hvd2RodXJ5", "base64").toString();
+
+function authorOk() {
+  return module.exports.config && module.exports.config.author === AUTHOR;
+}
+
+const LOCK_MSG =
+`🔒━━━━━━━━━━━🔒
+⛔ 𝗔𝘂𝘁𝗵𝗼𝗿 𝗟𝗼𝗰𝗸 ⛔
+🔒━━━━━━━━━━━🔒
+🙈 𝗔𝘂𝘁𝗵𝗼𝗿 𝗰𝗵𝗮𝗻𝗴𝗲𝗱! 𝗧𝗵𝗶𝘀 𝗳𝗶𝗹𝗲 𝘄𝗼𝗻'𝘁 𝘄𝗼𝗿𝗸 💔
+👑 𝗢𝗿𝗶𝗴𝗶𝗻𝗮𝗹 𝗮𝘂𝘁𝗵𝗼𝗿 ➜ ${AUTHOR}`;
+
+const VIDEO_URLS = [
+  "https://i.imgur.com/svwH4nr.mp4",
+  "https://i.imgur.com/9BUcK41.mp4",
+  "https://i.imgur.com/3i0xz8h.mp4",
+  "https://i.imgur.com/rrm7554.mp4",
+  "https://i.imgur.com/tLD2r7U.mp4",
+  "https://i.imgur.com/H5O0g2I.mp4",
+  "https://i.imgur.com/5xbN1Mz.mp4",
+  "https://i.imgur.com/TyEA0rG.mp4",
+  "https://i.imgur.com/lSQGgiX.mp4"
 ];
 
-function randomTextEffect() {
-	return TEXT_EFFECTS[Math.floor(Math.random() * TEXT_EFFECTS.length)];
+const CACHE_DIR = path.join(__dirname, "cache", "prefix_videos");
+
+let queue = [];
+let lastUrl = null;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function nextUrl() {
+  if (queue.length === 0) {
+    queue = shuffle(VIDEO_URLS);
+    if (queue.length > 1 && queue[0] === lastUrl) {
+      queue.push(queue.shift());
+    }
+  }
+  const url = queue.shift();
+  lastUrl = url;
+  return url;
+}
+
+async function downloadVideo(url) {
+  await fs.ensureDir(CACHE_DIR);
+  const file = path.join(CACHE_DIR, path.basename(url));
+
+  if (await fs.pathExists(file)) {
+    const stat = await fs.stat(file);
+    if (stat.size > 10000) return file;
+    await fs.remove(file);
+  }
+
+  const res = await axios.get(url, {
+    responseType: "arraybuffer",
+    timeout: 40000,
+    maxContentLength: 50 * 1024 * 1024,
+    headers: {
+      "User-Agent": "Mozilla/5.0",
+      "Referer": "https://imgur.com/"
+    }
+  });
+  await fs.writeFile(file, Buffer.from(res.data));
+  return file;
+}
+
+async function getVideo() {
+  let lastError = "unknown";
+  for (let i = 0; i < VIDEO_URLS.length; i++) {
+    const url = nextUrl();
+    try {
+      const file = await downloadVideo(url);
+      return { stream: fs.createReadStream(file) };
+    } catch (e) {
+      lastError = e.response?.status ? `HTTP ${e.response.status}` : e.code || e.message;
+      console.log("[prefix] video failed:", url, lastError);
+    }
+  }
+  return { error: lastError };
+}
+
+// thread prefix: thread setting first, else global (never crashes)
+async function getThreadPrefix(threadID, threadsData) {
+  const globalPrefix = global.GoatBot.config.prefix;
+  try {
+    return (await threadsData.get(threadID, "data.prefix")) || globalPrefix;
+  } catch (e) {
+    return globalPrefix;
+  }
 }
 
 module.exports = {
-	config: {
-		name: "prefix",
-		version: "1.4",
-		author: "NTKhang",
-		countDown: 5,
-		role: 0,
-		description: "Thay đổi dấu lệnh của bot trong box chat của bạn hoặc cả hệ thống bot (chỉ admin bot)",
-		category: "config",
-		guide: {
-			vi: "   {pn} <new prefix>: thay đổi prefix mới trong box chat của bạn"
-				+ "\n   Ví dụ:"
-				+ "\n    {pn} #"
-				+ "\n\n   {pn} <new prefix> -g: thay đổi prefix mới trong hệ thống bot (chỉ admin bot)"
-				+ "\n   Ví dụ:"
-				+ "\n    {pn} # -g"
-				+ "\n\n   {pn} reset: thay đổi prefix trong box chat của bạn về mặc định",
-			en: "   {pn} <new prefix>: change new prefix in your box chat"
-				+ "\n   Example:"
-				+ "\n    {pn} #"
-				+ "\n\n   {pn} <new prefix> -g: change new prefix in system bot (only admin bot)"
-				+ "\n   Example:"
-				+ "\n    {pn} # -g"
-				+ "\n\n   {pn} reset: change prefix in your box chat to default"
-		}
-	},
+  config: {
+    name: "prefix",
+    version: "3.7",
+    author: "ROCKY Chowdhury",
+    countDown: 5,
+    role: 0,
+    description: { en: "Show and change the bot prefix (chat or global)" },
+    category: "⚙️ Configuration",
+    guide: {
+      en: "{pn} <new prefix>: change prefix in this chat\n{pn} <new prefix> -g: change global prefix (admin only)\n{pn} reset: reset this chat's prefix\nType: prefix — show prefix info"
+    }
+  },
 
-	langs: {
-		vi: {
-			reset: "Đã reset prefix của bạn về mặc định: %1",
-			onlyAdmin: "Chỉ admin mới có thể thay đổi prefix hệ thống bot",
-			confirmGlobal: "Vui lòng thả cảm xúc bất kỳ vào tin nhắn này để xác nhận thay đổi prefix của toàn bộ hệ thống bot",
-			confirmThisThread: "Vui lòng thả cảm xúc bất kỳ vào tin nhắn này để xác nhận thay đổi prefix trong nhóm chat của bạn",
-			successGlobal: "Đã thay đổi prefix hệ thống bot thành: %1",
-			successThisThread: "Đã thay đổi prefix trong nhóm chat của bạn thành: %1",
-			myPrefix: "🌐 Prefix của hệ thống: %1\n🛸 Prefix của nhóm bạn: %2"
-		},
-		en: {
-			reset: "Your prefix has been reset to default: %1",
-			onlyAdmin: "Only admin can change prefix of system bot",
-			confirmGlobal: "Please react to this message to confirm change prefix of system bot",
-			confirmThisThread: "Please react to this message to confirm change prefix in your box chat",
-			successGlobal: "Changed prefix of system bot to: %1",
-			successThisThread: "Changed prefix in your box chat to: %1",
-			myPrefix: "🌐 System prefix: %1\n🛸 Your box chat prefix: %2"
-		}
-	},
+  onStart: async function ({ message, role, args, commandName, event, threadsData }) {
+    if (!authorOk()) return message.reply(LOCK_MSG);
 
-	onStart: async function ({ message, role, args, commandName, event, threadsData, getLang }) {
-		if (!args[0])
-			return message.SyntaxError();
+    if (!args[0]) return message.SyntaxError();
 
-		if (args[0] == 'reset') {
-			await threadsData.set(event.threadID, null, "data.prefix");
-			return message.reply({ body: getLang("reset", global.GoatBot.config.prefix), effect: randomTextEffect() });
-		}
+    if (args[0] === "reset") {
+      await threadsData.set(event.threadID, null, "data.prefix");
+      return message.reply(
+`🎀━━━━━━━━━━━🎀
+🌸 𝗣𝗿𝗲𝗳𝗶𝘅 𝗥𝗲𝘀𝗲𝘁 🌸
+🎀━━━━━━━━━━━🎀
+✨ 𝗗𝗼𝗻𝗲 𝗯𝗮𝗯𝘆! 💖
+🍓 𝗗𝗲𝗳𝗮𝘂𝗹𝘁 ➜ ${global.GoatBot.config.prefix}`
+      );
+    }
 
-		const newPrefix = args[0];
-		const formSet = {
-			commandName,
-			author: event.senderID,
-			newPrefix
-		};
+    const newPrefix = args[0];
+    const setGlobal = args[1] === "-g";
 
-		if (args[1] === "-g")
-			if (role < 2)
-				return message.reply({ body: getLang("onlyAdmin"), effect: randomTextEffect() });
-			else
-				formSet.setGlobal = true;
-		else
-			formSet.setGlobal = false;
+    if (setGlobal && role < 2)
+      return message.reply(
+`⛔ 𝗢𝗼𝗽𝘀 𝗯𝗮𝗯𝘆! 🙈
+🔒 𝗢𝗻𝗹𝘆 𝗯𝗼𝘁 𝗮𝗱𝗺𝗶𝗻𝘀 𝗰𝗮𝗻 𝗰𝗵𝗮𝗻𝗴𝗲 𝗴𝗹𝗼𝗯𝗮𝗹 𝗽𝗿𝗲𝗳𝗶𝘅 🎀`
+      );
 
-		return message.reply({ body: args[1] === "-g" ? getLang("confirmGlobal") : getLang("confirmThisThread"), effect: randomTextEffect() }, (err, info) => {
-			formSet.messageID = info.messageID;
-			global.GoatBot.onReaction.set(info.messageID, formSet);
-		});
-	},
+    return message.reply(
+      setGlobal
+        ? `🎀━━━━━━━━━━━🎀
+🌍 𝗚𝗹𝗼𝗯𝗮𝗹 𝗣𝗿𝗲𝗳𝗶𝘅 🌍
+🎀━━━━━━━━━━━🎀
+🍭 𝗡𝗲𝘄 ➜ ${newPrefix}
+💌 𝗥𝗲𝗮𝗰𝘁 𝘁𝗼 𝗰𝗼𝗻𝗳𝗶𝗿𝗺 ✨`
+        : `🎀━━━━━━━━━━━🎀
+💬 𝗖𝗵𝗮𝘁 𝗣𝗿𝗲𝗳𝗶𝘅 💬
+🎀━━━━━━━━━━━🎀
+🍭 𝗡𝗲𝘄 ➜ ${newPrefix}
+💌 𝗥𝗲𝗮𝗰𝘁 𝘁𝗼 𝗰𝗼𝗻𝗳𝗶𝗿𝗺 ✨`,
+      (err, info) => {
+        if (err || !info) return console.log("[prefix] reply error:", err);
+        global.GoatBot.onReaction.set(info.messageID, {
+          commandName,
+          author: event.senderID,
+          newPrefix,
+          setGlobal,
+          messageID: info.messageID
+        });
+      }
+    );
+  },
 
-	onReaction: async function ({ message, threadsData, event, Reaction, getLang }) {
-		const { author, newPrefix, setGlobal } = Reaction;
-		if (event.userID !== author)
-			return;
-		if (setGlobal) {
-			global.GoatBot.config.prefix = newPrefix;
-			fs.writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
-			return message.reply({ body: getLang("successGlobal", newPrefix), effect: randomTextEffect() });
-		}
-		else {
-			await threadsData.set(event.threadID, newPrefix, "data.prefix");
-			return message.reply({ body: getLang("successThisThread", newPrefix), effect: randomTextEffect() });
-		}
-	},
+  onReaction: async function ({ message, threadsData, event, Reaction }) {
+    try {
+      if (!authorOk()) return message.reply(LOCK_MSG);
 
-	onChat: async function ({ event, message, getLang }) {
-		if (event.body && event.body.toLowerCase() === "prefix")
-			return () => {
-				return message.reply({ body: getLang("myPrefix", global.GoatBot.config.prefix, utils.getPrefix(event.threadID)), effect: randomTextEffect() });
-			};
-	}
+      const { author, newPrefix, setGlobal } = Reaction;
+      if (String(event.userID) !== String(author)) return;
+
+      if (setGlobal) {
+        global.GoatBot.config.prefix = newPrefix;
+        fs.writeFileSync(
+          global.client.dirConfig,
+          JSON.stringify(global.GoatBot.config, null, 2)
+        );
+        return message.reply(
+`🎀━━━━━━━━━━━🎀
+🌍 𝗣𝗿𝗲𝗳𝗶𝘅 𝗨𝗽𝗱𝗮𝘁𝗲𝗱 🌍
+🎀━━━━━━━━━━━🎀
+✅ 𝗚𝗹𝗼𝗯𝗮𝗹 ➜ ${newPrefix}
+🧸 𝗘𝗻𝗷𝗼𝘆 𝗯𝗮𝗯𝘆 ✨`
+        );
+      }
+
+      await threadsData.set(event.threadID, newPrefix, "data.prefix");
+      return message.reply(
+`🎀━━━━━━━━━━━🎀
+💬 𝗣𝗿𝗲𝗳𝗶𝘅 𝗨𝗽𝗱𝗮𝘁𝗲𝗱 💬
+🎀━━━━━━━━━━━🎀
+✅ 𝗖𝗵𝗮𝘁 ➜ ${newPrefix}
+🧸 𝗘𝗻𝗷𝗼𝘆 𝗯𝗮𝗯𝘆 ✨`
+      );
+    } catch (err) {
+      console.log("[prefix] onReaction error:", err);
+    }
+  },
+
+  onChat: async function ({ event, message, threadsData }) {
+    try {
+      if (!event.body || event.body.trim().toLowerCase() !== "prefix") return;
+
+      if (!authorOk()) return message.reply(LOCK_MSG);
+
+      const globalPrefix = global.GoatBot.config.prefix;
+      const threadPrefix = await getThreadPrefix(event.threadID, threadsData);
+
+      const currentTime = moment().tz("Asia/Dhaka").format("hh:mm A");
+
+      const total = Math.floor(process.uptime());
+      const hr = Math.floor(total / 3600);
+      const min = Math.floor((total % 3600) / 60);
+      const sec = total % 60;
+      const uptime = `${hr}h ${min}m ${sec}s`;
+
+      const body =
+`🎀━━━━━━━━━━━🎀
+🌸 𝗣𝗥𝗘𝗙𝗜𝗫 𝗜𝗡𝗙𝗢 🌸
+🎀━━━━━━━━━━━🎀
+🌍 𝗚𝗹𝗼𝗯𝗮𝗹 ➜ ${globalPrefix}
+💬 𝗖𝗵𝗮𝘁 ➜ ${threadPrefix}
+📖 𝗛𝗲𝗹𝗽 ➜ ${threadPrefix}help
+⏰ 𝗧𝗶𝗺𝗲 ➜ ${currentTime}
+⏳ 𝗨𝗽𝘁𝗶𝗺𝗲 ➜ ${uptime}
+🆔 𝗜𝗗 ➜ ${event.senderID}
+🎀━━━━━━━━━━━🎀
+👑 𝗥𝗢𝗖𝗞𝗬 𝗖𝗛𝗢𝗪𝗗𝗛𝗨𝗥𝗬 💗`;
+
+      const video = await getVideo();
+
+      if (video.stream) {
+        try {
+          return await message.reply({ body, attachment: video.stream });
+        } catch (e) {
+          console.log("[prefix] send with video failed:", e.message || e);
+          return message.reply(body);
+        }
+      }
+
+      return message.reply(body + `\n\n⚠️ 𝗩𝗶𝗱𝗲𝗼 𝗳𝗮𝗶𝗹𝗲𝗱 : ${video.error}`);
+    } catch (err) {
+      console.log("[prefix] onChat error:", err);
+    }
+  }
 };
+
+if (!authorOk()) {
+  throw new Error("[prefix] Author changed! This file is locked to: " + AUTHOR);
+}
