@@ -1,25 +1,72 @@
 const { config } = global.GoatBot;
 const { writeFileSync } = require("fs-extra");
 
+// 🎀 Bold text converter (A-Z, a-z, 0-9 → 𝐁𝐨𝐥𝐝) 🐼
+const bold = (text) =>
+	String(text).replace(/[A-Za-z0-9]/g, (c) => {
+		const n = c.charCodeAt(0);
+		if (n >= 65 && n <= 90) return String.fromCodePoint(0x1d400 + n - 65);
+		if (n >= 97 && n <= 122) return String.fromCodePoint(0x1d41a + n - 97);
+		return String.fromCodePoint(0x1d7ce + n - 48);
+	});
+
+const AUTHOR = "Rocky Chowdhury"; // 🔒 Author lock
+const line = "🐼🎀━━━━━━━━━🎀🐼";
+const footer = `\n${line}\n🎀 ${bold("Author")}: ${bold(AUTHOR)} 🐼🌸`;
+
+// 🧸 Cute emoji mix (🐼🎀 beshi)
+const pets = ["🐼", "🎀", "🐼", "🧸", "🎀", "🌸", "🐼", "🦋", "🎀", "🍓"];
+const ends = ["🎀", "🐼", "💖", "🎀", "🌸", "🐼"];
+
+// 🐼 User list formatter
+const fmt = (list) =>
+	list
+		.map(({ uid, name }, i) => `${pets[i % pets.length]} ${bold(name || "Unknown User")} (${bold(uid)}) ${ends[i % ends.length]}`)
+		.join("\n");
+
+const fmtIds = (ids) =>
+	ids.map((uid, i) => `${pets[i % pets.length]} ${bold(uid)} ${ends[i % ends.length]}`).join("\n");
+
+// safe name lookup: never throws, falls back to "Unknown User"
+const withNames = (usersData, uids) =>
+	Promise.all(uids.map(async (uid) => {
+		try { return { uid, name: await usersData.getName(uid) }; }
+		catch (e) { return { uid, name: "Unknown User" }; }
+	}));
+
+// collect target uids: @mention > reply > numeric ids (unique, as strings)
+const getUids = (event, args) => {
+	let uids = [];
+	if (event.mentions && Object.keys(event.mentions).length > 0)
+		uids = Object.keys(event.mentions);
+	else if (event.messageReply)
+		uids = [event.messageReply.senderID];
+	else
+		uids = args.slice(1).filter(arg => /^\d+$/.test(arg));
+	return [...new Set(uids.map(String))];
+};
+
+const saveConfig = () => writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+
 module.exports = {
 	config: {
 		name: "admin",
-		version: "1.6",
-		author: "NTKhang",
+		version: "2.4",
+		author: "Rocky Chowdhury",
 		countDown: 5,
 		role: 2,
 		description: {
 			vi: "Thêm, xóa, sửa quyền admin",
-			en: "Add, remove, edit admin role"
+			en: "🐼 Add, remove, edit admin role 🎀"
 		},
 		category: "box chat",
 		guide: {
 			vi: '   {pn} [add | -a] <uid | @tag>: Thêm quyền admin cho người dùng'
 				+ '\n	  {pn} [remove | -r] <uid | @tag>: Xóa quyền admin của người dùng'
 				+ '\n	  {pn} [list | -l]: Liệt kê danh sách admin',
-			en: '   {pn} [add | -a] <uid | @tag>: Add admin role for user'
-				+ '\n	  {pn} [remove | -r] <uid | @tag>: Remove admin role of user'
-				+ '\n	  {pn} [list | -l]: List all admins'
+			en: '🎀 {pn} [add | -a] <uid | @tag | reply>: 🐼 Add admin role for user 🌸'
+				+ '\n	  🎀 {pn} [remove | -r] <uid | @tag | reply>: 🐼 Remove admin role of user 🧸'
+				+ '\n	  🎀 {pn} [list | -l]: 🐼 List all admins 🦋'
 		}
 	},
 
@@ -34,80 +81,66 @@ module.exports = {
 			listAdmin: "👑 | Danh sách admin:\n%1"
 		},
 		en: {
-			added: "✅ | Added admin role for %1 users:\n%2",
-			alreadyAdmin: "\n⚠️ | %1 users already have admin role:\n%2",
-			missingIdAdd: "⚠️ | Please enter ID or tag user to add admin role",
-			removed: "✅ | Removed admin role of %1 users:\n%2",
-			notAdmin: "⚠️ | %1 users don't have admin role:\n%2",
-			missingIdRemove: "⚠️ | Please enter ID or tag user to remove admin role",
-			listAdmin: "👑 | List of admins:\n%1"
+			added: `🐼🎀 ${bold("Admin Role Added")} 🎀🐼\n${line}\n\n🐼 ${bold("Added admin role for")} %1 ${bold("users")} 🎀\n\n%2` + footer,
+			alreadyAdmin: `\n\n🎀 %1 ${bold("users already have admin role")} 🐼\n\n%2` + footer,
+			missingIdAdd: `🐼🎀 ${bold("Please enter ID or tag user to add admin role")} 🎀🐼`,
+			removed: `🐼🎀 ${bold("Admin Role Removed")} 🎀🐼\n${line}\n\n🐼 ${bold("Removed admin role of")} %1 ${bold("users")} 🎀\n\n%2` + footer,
+			notAdmin: `\n\n🎀 %1 ${bold("users don't have admin role")} 🐼\n\n%2` + footer,
+			missingIdRemove: `🐼🎀 ${bold("Please enter ID or tag user to remove admin role")} 🎀🐼`,
+			listAdmin: `🐼🎀 ${bold("List of Admins")} 🎀🐼\n${line}\n\n%1` + footer
 		}
 	},
 
 	onStart: async function ({ message, args, usersData, event, getLang }) {
+		// 🔒 Author lock: author change korle command kaj korbe na
+		if (module.exports.config.author !== AUTHOR) {
+			return message.reply(
+				`🐼🎀 ${bold("Author Changed Detected!")} 🎀🐼\n${line}\n🔒 ${bold("This command is locked.")} 🐼\n🎀 ${bold("Original Author")}: ${bold(AUTHOR)} 🐼\n${line}\n🐼 ${bold("Please restore the original author name.")} 🎀`
+			);
+		}
+
 		switch (args[0]) {
 			case "add":
 			case "-a": {
-				if (args[1]) {
-					let uids = [];
-					if (Object.keys(event.mentions).length > 0)
-						uids = Object.keys(event.mentions);
-					else if (event.messageReply)
-						uids.push(event.messageReply.senderID);
-					else
-						uids = args.filter(arg => !isNaN(arg));
-					const notAdminIds = [];
-					const adminIds = [];
-					for (const uid of uids) {
-						if (config.adminBot.includes(uid))
-							adminIds.push(uid);
-						else
-							notAdminIds.push(uid);
-					}
-
-					config.adminBot.push(...notAdminIds);
-					const getNames = await Promise.all(uids.map(uid => usersData.getName(uid).then(name => ({ uid, name }))));
-					writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
-					return message.reply(
-						(notAdminIds.length > 0 ? getLang("added", notAdminIds.length, getNames.map(({ uid, name }) => `• ${name} (${uid})`).join("\n")) : "")
-						+ (adminIds.length > 0 ? getLang("alreadyAdmin", adminIds.length, adminIds.map(uid => `• ${uid}`).join("\n")) : "")
-					);
-				}
-				else
+				const uids = getUids(event, args);
+				if (uids.length === 0)
 					return message.reply(getLang("missingIdAdd"));
+
+				const adminIds = uids.filter(uid => config.adminBot.map(String).includes(uid));
+				const notAdminIds = uids.filter(uid => !adminIds.includes(uid));
+
+				config.adminBot.push(...notAdminIds);
+				const names = await withNames(usersData, notAdminIds);
+				if (notAdminIds.length > 0) saveConfig();
+				return message.reply(
+					(notAdminIds.length > 0 ? getLang("added", notAdminIds.length, fmt(names)) : "")
+					+ (adminIds.length > 0 ? getLang("alreadyAdmin", adminIds.length, fmtIds(adminIds)) : "")
+				);
 			}
 			case "remove":
 			case "-r": {
-				if (args[1]) {
-					let uids = [];
-					if (Object.keys(event.mentions).length > 0)
-						uids = Object.keys(event.mentions)[0];
-					else
-						uids = args.filter(arg => !isNaN(arg));
-					const notAdminIds = [];
-					const adminIds = [];
-					for (const uid of uids) {
-						if (config.adminBot.includes(uid))
-							adminIds.push(uid);
-						else
-							notAdminIds.push(uid);
-					}
-					for (const uid of adminIds)
-						config.adminBot.splice(config.adminBot.indexOf(uid), 1);
-					const getNames = await Promise.all(adminIds.map(uid => usersData.getName(uid).then(name => ({ uid, name }))));
-					writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
-					return message.reply(
-						(adminIds.length > 0 ? getLang("removed", adminIds.length, getNames.map(({ uid, name }) => `• ${name} (${uid})`).join("\n")) : "")
-						+ (notAdminIds.length > 0 ? getLang("notAdmin", notAdminIds.length, notAdminIds.map(uid => `• ${uid}`).join("\n")) : "")
-					);
-				}
-				else
+				const uids = getUids(event, args);
+				if (uids.length === 0)
 					return message.reply(getLang("missingIdRemove"));
+
+				const adminIds = uids.filter(uid => config.adminBot.map(String).includes(uid));
+				const notAdminIds = uids.filter(uid => !adminIds.includes(uid));
+
+				const names = await withNames(usersData, adminIds);
+				for (const uid of adminIds) {
+					const idx = config.adminBot.findIndex(id => String(id) === uid);
+					if (idx !== -1) config.adminBot.splice(idx, 1);
+				}
+				if (adminIds.length > 0) saveConfig();
+				return message.reply(
+					(adminIds.length > 0 ? getLang("removed", adminIds.length, fmt(names)) : "")
+					+ (notAdminIds.length > 0 ? getLang("notAdmin", notAdminIds.length, fmtIds(notAdminIds)) : "")
+				);
 			}
 			case "list":
 			case "-l": {
-				const getNames = await Promise.all(config.adminBot.map(uid => usersData.getName(uid).then(name => ({ uid, name }))));
-				return message.reply(getLang("listAdmin", getNames.map(({ uid, name }) => `• ${name} (${uid})`).join("\n")));
+				const names = await withNames(usersData, config.adminBot.map(String));
+				return message.reply(getLang("listAdmin", fmt(names)));
 			}
 			default:
 				return message.SyntaxError();
