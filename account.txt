@@ -14,7 +14,7 @@
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1826731111.980717,
+        "expirationDate": 1829163870.913183,
         "hostOnly": false,
         "httpOnly": true,
         "name": "datr",
@@ -27,7 +27,7 @@
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1802362088.03164,
+        "expirationDate": 1802382120.137195,
         "hostOnly": false,
         "httpOnly": true,
         "name": "fr",
@@ -36,11 +36,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "1rMxC7I5518lCZnfb.AWftDxOk3Wq0MnEsvFhpXXZgf7SovUtLthTYP2Fsl3kxc_ALBaY.Bq9zXo..AAA.0.0.Bq9zXo.AWfjYO5avCIofdQSdyRrMFtvvqE"
+        "value": "1rMxC7I5518lCZnfb.AWcOgZcL_X-uhz95DE979qqihXKNyDO_Zx4UlbjTzo-w5t7KaG0.Bq9zXo..AAA.0.0.Bq94Qo.AWcQNSBjCNs6aieyVtAnhB6Rm4U"
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1799770087,
+        "expirationDate": 1799790120,
         "hostOnly": false,
         "httpOnly": false,
         "name": "vpd",
@@ -66,7 +66,7 @@
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1826122087,
+        "expirationDate": 1826142120,
         "hostOnly": false,
         "httpOnly": false,
         "name": "fbl_st",
@@ -75,7 +75,7 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "100629102%3BT%3A29909768"
+        "value": "101332146%3BT%3A29910102"
     },
     {
         "domain": ".facebook.com",
@@ -118,7 +118,7 @@
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1829146086.303666,
+        "expirationDate": 1829166120.137513,
         "hostOnly": false,
         "httpOnly": true,
         "name": "pas",
@@ -157,7 +157,7 @@
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1795190863,
+        "expirationDate": 1795208683,
         "hostOnly": false,
         "httpOnly": false,
         "name": "wd",
@@ -166,11 +166,11 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "980x1835"
+        "value": "360x674"
     },
     {
         "domain": ".facebook.com",
-        "expirationDate": 1802362087,
+        "expirationDate": 1802382120,
         "hostOnly": false,
         "httpOnly": false,
         "name": "wl_cbv",
@@ -179,6 +179,6 @@
         "secure": true,
         "session": false,
         "storeId": null,
-        "value": "v2%3Bclient_version%3A3356%3Btimestamp%3A1794586087"
+        "value": "v2%3Bclient_version%3A3356%3Btimestamp%3A1794606120"
     }
 ]
