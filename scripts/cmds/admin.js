@@ -46,12 +46,30 @@ const getUids = (event, args) => {
 	return [...new Set(uids.map(String))];
 };
 
+// ✨ Avatar effects only (same 4 as uptime.js / effect.js).
+// Every reply of this command is sent as a text message with one of them;
+// if Messenger refuses the effect, the same text is sent plain.
+const avatarEffects = ["avatar_love", "avatar_anger", "avatar_laugh", "avatar_cry"];
+const say = async (message, body) => {
+	const effect = avatarEffects[Math.floor(Math.random() * avatarEffects.length)];
+	let sent;
+	try { sent = await message.reply({ body, effect }); } catch (e) { }
+	if (!sent) sent = await message.reply(body);
+	return sent;
+};
+
+const usageText = (prefix) =>
+	`🐼🎀 ${bold("ADMIN MANAGER")} 🎀🐼\n${line}\n\n` +
+	`🎀 ${prefix}${bold("admin add")} <uid | @tag | reply>\n   🐼 ${bold("Add admin role")}\n\n` +
+	`🧸 ${prefix}${bold("admin remove")} <uid | @tag | reply>\n   🌸 ${bold("Remove admin role")}\n\n` +
+	`🦋 ${prefix}${bold("admin list")}\n   🍓 ${bold("Show all admins")}` + footer;
+
 const saveConfig = () => writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
 
 module.exports = {
 	config: {
 		name: "admin",
-		version: "2.4",
+		version: "2.5",
 		author: "Rocky Chowdhury",
 		countDown: 5,
 		role: 2,
@@ -87,14 +105,14 @@ module.exports = {
 			removed: `🐼🎀 ${bold("Admin Role Removed")} 🎀🐼\n${line}\n\n🐼 ${bold("Removed admin role of")} %1 ${bold("users")} 🎀\n\n%2` + footer,
 			notAdmin: `\n\n🎀 %1 ${bold("users don't have admin role")} 🐼\n\n%2` + footer,
 			missingIdRemove: `🐼🎀 ${bold("Please enter ID or tag user to remove admin role")} 🎀🐼`,
-			listAdmin: `🐼🎀 ${bold("List of Admins")} 🎀🐼\n${line}\n\n%1` + footer
+			listAdmin: `🐼🎀 ${bold("List of Admins")} 🎀🐼\n${line}\n\n🧸 ${bold("Total")}: %2 💖\n\n%1` + footer
 		}
 	},
 
 	onStart: async function ({ message, args, usersData, event, getLang }) {
 		// 🔒 Author lock: author change korle command kaj korbe na
 		if (module.exports.config.author !== AUTHOR) {
-			return message.reply(
+			return say(message, 
 				`🐼🎀 ${bold("Author Changed Detected!")} 🎀🐼\n${line}\n🔒 ${bold("This command is locked.")} 🐼\n🎀 ${bold("Original Author")}: ${bold(AUTHOR)} 🐼\n${line}\n🐼 ${bold("Please restore the original author name.")} 🎀`
 			);
 		}
@@ -104,7 +122,7 @@ module.exports = {
 			case "-a": {
 				const uids = getUids(event, args);
 				if (uids.length === 0)
-					return message.reply(getLang("missingIdAdd"));
+					return say(message, getLang("missingIdAdd"));
 
 				const adminIds = uids.filter(uid => config.adminBot.map(String).includes(uid));
 				const notAdminIds = uids.filter(uid => !adminIds.includes(uid));
@@ -112,7 +130,7 @@ module.exports = {
 				config.adminBot.push(...notAdminIds);
 				const names = await withNames(usersData, notAdminIds);
 				if (notAdminIds.length > 0) saveConfig();
-				return message.reply(
+				return say(message, 
 					(notAdminIds.length > 0 ? getLang("added", notAdminIds.length, fmt(names)) : "")
 					+ (adminIds.length > 0 ? getLang("alreadyAdmin", adminIds.length, fmtIds(adminIds)) : "")
 				);
@@ -121,7 +139,7 @@ module.exports = {
 			case "-r": {
 				const uids = getUids(event, args);
 				if (uids.length === 0)
-					return message.reply(getLang("missingIdRemove"));
+					return say(message, getLang("missingIdRemove"));
 
 				const adminIds = uids.filter(uid => config.adminBot.map(String).includes(uid));
 				const notAdminIds = uids.filter(uid => !adminIds.includes(uid));
@@ -132,7 +150,7 @@ module.exports = {
 					if (idx !== -1) config.adminBot.splice(idx, 1);
 				}
 				if (adminIds.length > 0) saveConfig();
-				return message.reply(
+				return say(message, 
 					(adminIds.length > 0 ? getLang("removed", adminIds.length, fmt(names)) : "")
 					+ (notAdminIds.length > 0 ? getLang("notAdmin", notAdminIds.length, fmtIds(notAdminIds)) : "")
 				);
@@ -140,10 +158,10 @@ module.exports = {
 			case "list":
 			case "-l": {
 				const names = await withNames(usersData, config.adminBot.map(String));
-				return message.reply(getLang("listAdmin", fmt(names)));
+				return say(message, getLang("listAdmin", fmt(names), names.length));
 			}
 			default:
-				return message.SyntaxError();
+				return say(message, usageText(global.utils.getPrefix(event.threadID)));
 		}
 	}
 };
