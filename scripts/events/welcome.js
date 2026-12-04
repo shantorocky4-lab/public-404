@@ -1,12 +1,31 @@
 const { getTime, drive } = global.utils;
+// ───────────── Settings ─────────────
+// Messenger effects for the welcome message (same kind uptime.js uses). One is picked at random each time.
+// Available: avatar_love, avatar_laugh, avatar_anger, avatar_cry,
+//            love, gift_wrap, celebration, fire, halloween, nom_nom_dash, new_years, valentines_day, anti_valentines
+// Use [] to turn the effect off.
+const WELCOME_EFFECTS = ["avatar_love", "avatar_laugh"];
+const pickEffect = () => WELCOME_EFFECTS.length ? WELCOME_EFFECTS[Math.floor(Math.random() * WELCOME_EFFECTS.length)] : undefined;
+
+// Messenger has no real bold, so A-Z a-z 0-9 are turned into Unicode bold letters (𝐀𝐁𝐂 𝐚𝐛𝐜 𝟏𝟐𝟑)
+function bold(str) {
+	return Array.from(String(str)).map(ch => {
+		const c = ch.codePointAt(0);
+		if (c >= 65 && c <= 90) return String.fromCodePoint(0x1D400 + c - 65);   // A-Z
+		if (c >= 97 && c <= 122) return String.fromCodePoint(0x1D41A + c - 97);  // a-z
+		if (c >= 48 && c <= 57) return String.fromCodePoint(0x1D7CE + c - 48);   // 0-9
+		return ch;
+	}).join("");
+}
+
 if (!global.temp.welcomeEvent)
 	global.temp.welcomeEvent = {};
 
 module.exports = {
 	config: {
 		name: "welcome",
-		version: "1.7",
-		author: "NTKhang",
+		version: "1.9",
+		author: "Roc Ky",
 		category: "events"
 	},
 
@@ -45,7 +64,14 @@ module.exports = {
 				if (dataAddedParticipants.some((item) => item.userFbId == api.getCurrentUserID())) {
 					if (nickNameBot)
 						api.changeNickname(nickNameBot, threadID, api.getCurrentUserID());
-					return message.send(getLang("welcomeMessage", prefix));
+					return message.send({
+						body: [
+							`🎀🌸🌷 ${bold("THANKS FOR ADDING ME")} 🌷🌸🎀`,
+							`🧸 ${bold("PREFIX")} ➜ ${bold(prefix)} 💖`,
+							`🫶 ${bold("TYPE")} ${bold(prefix + "help")} ${bold("TO SEE COMMANDS")} 🦋✨`
+						].join("\n"),
+						effect: pickEffect()
+					});
 				}
 				// if new member:
 				if (!global.temp.welcomeEvent[threadID])
@@ -89,30 +115,37 @@ module.exports = {
 					// {threadName}: name of group
 					// {session}:    session of day
 					if (userName.length == 0) return;
-					let { welcomeMessage = getLang("defaultWelcomeMessage") } =
-						threadData.data;
-					const form = {
-						mentions: welcomeMessage.match(/\{userNameTag\}/g) ? mentions : null
-					};
-					welcomeMessage = welcomeMessage
-						.replace(/\{userName\}|\{userNameTag\}/g, userName.join(", "))
-						.replace(/\{boxName\}|\{threadName\}/g, threadName)
-						.replace(
-							/\{multiple\}/g,
-							multiple ? getLang("multiple2") : getLang("multiple1")
-						)
-						.replace(
-							/\{session\}/g,
-							hours <= 10
-								? getLang("session1")
-								: hours <= 12
-									? getLang("session2")
-									: hours <= 18
-										? getLang("session3")
-										: getLang("session4")
-						);
+					const sessionText =
+						hours <= 10 ? "MORNING"
+							: hours <= 12 ? "NOON"
+								: hours <= 18 ? "AFTERNOON"
+									: "EVENING";
+					const form = {};
 
-					form.body = welcomeMessage;
+					if (threadData.data.welcomeMessage) {
+						// custom text set with the "setwelcome" command: keep it exactly as the admin wrote it
+						let welcomeMessage = threadData.data.welcomeMessage;
+						if (welcomeMessage.match(/\{userNameTag\}/g))
+							form.mentions = mentions;
+						form.body = welcomeMessage
+							.replace(/\{userName\}|\{userNameTag\}/g, userName.join(", "))
+							.replace(/\{boxName\}|\{threadName\}/g, threadName)
+							.replace(/\{multiple\}/g, multiple ? getLang("multiple2") : getLang("multiple1"))
+							.replace(/\{session\}/g, sessionText.toLowerCase());
+					}
+					else {
+						// default cute welcome. The name is left plain and tagged, so the member gets a notification
+						form.mentions = mentions;
+						form.body = [
+							`🎀🌸🌷 ${bold("WELCOME")} 🌷🌸🎀`,
+							`🧸 ${userName.join(", ")} 💖`,
+							`🫶 ${bold("JOINED")} ${bold(threadName || "THE GROUP")} 🦋`,
+							`✨ ${bold("HAVE A NICE " + sessionText)} 🎀`
+						].join("\n");
+					}
+					const effect = pickEffect();
+					if (effect)
+						form.effect = effect;
 
 					if (threadData.data.welcomeAttachment) {
 						const files = threadData.data.welcomeAttachment;
@@ -124,8 +157,17 @@ module.exports = {
 							.filter(({ status }) => status == "fulfilled")
 							.map(({ value }) => value);
 					}
-					message.send(form);
 					delete global.temp.welcomeEvent[threadID];
+					try {
+						await api.sendMessage(form, threadID);
+					}
+					catch (err) {
+						// if the effect is rejected, send the same welcome without it
+						if (form.effect) {
+							delete form.effect;
+							await api.sendMessage(form, threadID);
+						}
+					}
 				}, 1500);
 			};
 	}
