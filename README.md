@@ -4,7 +4,7 @@
 <div align="center">
 
 <!-- ═══════════════════ BIG TYPING ANIMATION ═══════════════════ -->
-<a href="https://github.com/shantorocky4-lab/public-404.git">
+<a href="https://github.com/shantorocky4-lab">
 <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=800&size=34&duration=2800&pause=700&color=FF4D8D&center=true&vCenter=true&width=900&height=80&lines=%F0%9F%8E%80+Assalamu+Alaikum+Everyone+%F0%9F%8E%80;%F0%9F%8C%B7+Welcome+To+My+Cutie+Profile+%F0%9F%8C%B7;%F0%9F%92%96+I+Am+ALVEE+EVAN+ROCKY+%F0%9F%92%96;%F0%9F%92%BB+Passionate+Frontend+Developer+%F0%9F%92%BB;%F0%9F%A4%96+Creator+Of+ROCKY-BOT+Messenger+Bot+%F0%9F%A4%96;%F0%9F%87%A7%F0%9F%87%A9+Proud+Bangladeshi+%F0%9F%87%A7%F0%9F%87%A9;%F0%9F%A5%B0+Thank+You+Everyone+%7C+Love+You+All+%F0%9F%A5%B0" alt="Typing SVG"/>
 </a>
 
