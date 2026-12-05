@@ -86,7 +86,7 @@
 
 <a href="https://www.facebook.com/owner.mcf.rocky.404"><img src="https://img.shields.io/badge/💖_FACEBOOK-ROCKY_CHOWDHURY-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"/></a>
 <a href="https://www.instagram.com/rockyvai3733?igsh=b2t5ZTJieDlyYjI1"><img src="https://img.shields.io/badge/🌸_INSTAGRAM-ROCKY_CHOWDHURY-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
-<a href="https://github.com/shantorocky4-lab/public-404.git"><img src="https://img.shields.io/badge/🦋_GITHUB-SHANTOROCKY4--LAB-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://github.com/shantorocky4-lab"><img src="https://img.shields.io/badge/🦋_GITHUB-SHANTOROCKY4--LAB-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 
 </div>
 
