@@ -1,108 +1,155 @@
-<h1 align="center"><img 
- <h2><img width="25" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/icons/icon-skills.png" /><i> 𝐑𝐎𝐂𝐊𝐘 𝐂𝐇𝐎𝐖𝐃𝐇𝐔𝐑𝐘 𝗦𝗧𝗔𝗖𝗞 & 𝗗𝗘𝗕 𝗧𝗢𝗢𝗟𝗫 𝗞𝗜𝗡𝗚 𝗢𝗙 𝗩𝗜𝗥𝗧𝗨𝗔𝗟 𝗢𝗞𝗛 𝗕𝗬𝗘:</i></h2>
+<!-- ═══════════════ ANIMATED HEADER ═══════════════ -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24,30&height=230&section=header&text=ALVEE%20EVAN%20ROCKY&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=%E2%9C%A8%20Passionate%20Frontend%20Developer%20from%20Bangladesh%20%E2%9C%A8&descAlignY=58&descSize=18" alt="header"/>
 
-<!-- ─── Front‑End ───────────────────────────────────────────────────────────── -->
-![ONLINE README KING SHANTO OKH BYE](https://img.shields.io/badge/ONLINE!AR!README!KING!ROCKY-E34F26?style=plastic&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=plastic&logo=css3&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=plastic&logo=bootstrap&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=plastic&logo=tailwind-css&logoColor=white)
-![Radix UI](https://img.shields.io/badge/Radix_UI-4CC38E?style=plastic)
-![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-111111?style=plastic)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=plastic&logo=framer&logoColor=white)
-![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=plastic&logo=react&logoColor=white)
-![Zod](https://img.shields.io/badge/Zod-3B83F6?style=plastic)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=plastic&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=plastic&logo=typescript&logoColor=white)
-![React JS](https://img.shields.io/badge/React_JS-20232A?style=plastic&logo=react&logoColor=61DAFB)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?style=plastic&logo=react-router&logoColor=white)
-![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=plastic&logo=redux&logoColor=white)
-![Next JS](https://img.shields.io/badge/Next.js-000000?style=plastic&logo=next.js&logoColor=white)
+<div align="center">
 
-<!-- ─── Back‑End & Database ─────────────────────────────────────────────────── -->
-![Node JS](https://img.shields.io/badge/Node_JS-6DA55F?style=plastic&logo=node.js&logoColor=white)
-![Express JS](https://img.shields.io/badge/Express_JS-404d59?style=plastic&logo=express&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=plastic&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=plastic&logo=mongodb&logoColor=white)
-![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=plastic)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=plastic&logo=prisma&logoColor=white)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=plastic&logo=graphql&logoColor=white)
-![Apollo Client](https://img.shields.io/badge/Apollo_Client-311C87?style=plastic&logo=apollo-graphql&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-039BE5?style=plastic&logo=firebase&logoColor=white)
-![Axios](https://img.shields.io/badge/Axios-5A29E4?style=plastic)
-![Strapi CMS](https://img.shields.io/badge/Strapi_CMS-8E75FF?style=plastic&logo=strapi&logoColor=white)
+<img src="https://i.imgur.com/Yv9zrYL.jpeg" width="190" style="border-radius:50%" alt="Alvee Evan Rocky"/>
 
-<!-- ─── Dev Ops / Utilities ─────────────────────────────────────────────────── -->
-![Shanto](https://img.shields.io/badge/Git-F05033?style=plastic&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=plastic&logo=github&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=plastic&logo=docker&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=plastic&logo=nginx&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=plastic&logo=vercel&logoColor=white)
+<br/>
 
-<!-- ─── Collaboration & Misc ────────────────────────────────────────────────── -->
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=plastic&logo=figma&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=plastic&logo=postman&logoColor=white)
-![Markdown](https://img.shields.io/badge/Markdown-000000?style=plastic&logo=markdown&logoColor=white)
-![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=plastic&logo=Canva&logoColor=white)                    
->
-<h1 align="center"><img 
- <h2><img width="25" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/icons/icon-skills.png"-E34F26? /><i> 𝐑𝐎𝐂𝐊𝐘-𝗕𝗢𝗧 - 𝗬𝗢𝗨𝗥 𝐒𝐇𝐈𝐙𝐔𝐊𝐀  𝗠𝗘𝗦𝗦𝗘𝗡𝗚𝗘𝗥 𝗖𝗛𝗔𝗧 𝗕𝗢𝗧</h1>
-<!-- Github README -->
-<img src="https://i.ibb.co/gLfjn2L7/image0.jpg"
-<p align="center"><img src="://img.shields.io/badge/I Am %20httpsBANGLADESHI- NOOB PROGRAMMER-green?colorA=%23ff0000&colorB=%23017e40&style=flat-square">
+<!-- ═══════════════ TYPING ANIMATION ═══════════════ -->
+<a href="https://github.com/rocky-bot-320">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=26&duration=3000&pause=800&color=FF4D6D&center=true&vCenter=true&width=700&height=60&lines=%F0%9F%91%8B+Hi%2C+I'm+Alvee+Evan+Rocky;%F0%9F%92%BB+Frontend+Developer+%7C+Learner;%F0%9F%A4%96+Creator+of+Rocky-Bot+Messenger+Bot;%F0%9F%87%A7%F0%9F%87%A9+Proud+Bangladeshi;%E2%9D%A4%EF%B8%8F+Thank+You+Everyone%2C+Love+You+All" alt="Typing SVG"/>
+</a>
 
-</i></b></h3>
-<h3 align="center">
-  <img src="https://emoji.discord.st/emojis/768b108d-274f-4f44-a634-8477b16efce7.gif" width="25">
-  &nbsp; 𝚆𝙴𝙻𝙲𝙾𝙼𝙴 𝚃𝙾 𝙼𝚈 𝙿𝚁𝙾𝙵𝙸𝙻𝙴&nbsp;
-  <img src="https://emoji.discord.st/emojis/768b108d-274f-4f44-a634-8477b16efce7.gif" width="25">
-</h3>
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-1.svg">
+<br/><br/>
 
+<img src="https://komarev.com/ghpvc/?username=rocky-bot-320&label=Profile+Views&color=ff4d6d&style=for-the-badge" alt="views"/>
 
+</div>
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?color=%23F70B10&size=27&lines=𝙸+𝙰𝙼+𝙸𝙽𝙽𝙾𝙲𝙴𝙽𝚃+𝙱𝙾𝚈;+𝙸𝚃'𝚜+𝙽𝙾𝚃+𝙹𝚄𝚂𝚃+𝙰+𝙽𝙰𝙼𝙴+𝙱𝚁𝙾;𝙸𝚃'R+A+𝙱𝚁𝙰𝙽𝙳;𝚃𝙷𝙰𝙽𝙺+𝚈𝙾𝚄+𝙴𝚅𝙴𝚁𝚈𝙾𝙽𝙴;𝙻𝙾𝚅e+𝚄+𝙰𝙻𝙻+𝙵𝚁𝙸𝙴𝙽𝙳𝚂)](https://git.io/typing-svg)
+<img width="100%" src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" alt="line"/>
 
+## 🌸 𝐀𝐛𝐨𝐮𝐭 𝐌𝐞
 
-<h3><b><i>🏆 Github Statistics :</i></b></h3>
-<a href="https://github.com/rocky-bot-320"><img width=550 src="https://github-profile-trophy.vercel.app/?username=𝐘𝐎𝐔𝐑 𝐑𝐎𝐂𝐊𝐘 &theme=dracula&no-frame=true&title=Followers,Stars,Commit,Repository,Issues"/></a>
+<div align="center">
 
-</p>
-<p align="center"> 
- 𝚅𝙸𝚂𝙸𝚃𝙾𝚁𝚂 𝙲𝙾𝚄𝙽𝚃
- <img src="https://profile-counter.glitch.me/your rocky 320/count.svg" alt="Visitors">
-</p>
+| 💖 | Info |
+|:--:|:-----|
+| 🏷️ **Name** | Alvee Evan Rocky (Rocky Chowdhury) |
+| 🌍 **From** | Bangladesh 🇧🇩 |
+| 🕌 **Religion** | Islam |
+| 📚 **Education** | Student |
+| 💔 **Relationship** | Single |
+| 🤖 **Project** | Rocky-Bot – Your Shizuka Messenger Chat Bot |
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-1.svg">
+</div>
 
-<h3 align="center">A Passionate Frontend Developer From Bangladesh ROCKY</h3>
+<img width="100%" src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" alt="line"/>
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+## 📲 𝐂𝐨𝐧𝐭𝐚𝐜𝐭 𝐌𝐞
 
-- ➪ 𝗡𝗔𝗠𝗘      : 𝐑𝐎𝐂𝐊𝐘
+<div align="center">
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+<a href="https://t.me/alveeevanrocky320"><img src="https://img.shields.io/badge/Telegram_Inbox-@alveeevanrocky320-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Inbox"/></a>
+<a href="https://m.me/61596957331025"><img src="https://img.shields.io/badge/Messenger_Inbox-Chat_Now-0084FF?style=for-the-badge&logo=messenger&logoColor=white" alt="Messenger Inbox"/></a>
 
-- ➪  𝗥𝗘𝗟𝗜𝗚𝗜𝗢𝗡   : 𝗜𝗦𝗟𝗔𝗠
+<br/>
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+<a href="https://www.facebook.com/owner.mcf.rocky.404"><img src="https://img.shields.io/badge/Facebook-Rocky_Chowdhury-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"/></a>
+<a href="https://www.instagram.com/rockyvai3733?igsh=b2t5ZTJieDlyYjI1"><img src="https://img.shields.io/badge/Instagram-Rocky_Chowdhury-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
+<a href="https://github.com/rocky-bot-320"><img src="https://img.shields.io/badge/GitHub-rocky--bot--320-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 
-- ➪ 𝗘𝗗𝗨𝗖𝗔𝗧𝗜𝗢𝗡 :- 𝗦𝗧𝗨𝗗𝗬
+</div>
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+## 📢 𝐓𝐞𝐥𝐞𝐠𝐫𝐚𝐦 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 & 𝐆𝐫𝐨𝐮𝐩
 
-- ➪ 𝗥𝗘𝗟𝗔𝗧𝗜𝗢𝗡𝗦𝗛𝗜𝗣 :- 𝗦𝗜𝗡𝗚𝗟𝗘
+<div align="center">
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+<a href="https://t.me/alveeevanroky320bot"><img src="https://img.shields.io/badge/TG_Channel-Rocky_Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="TG Channel 1"/></a>
+<a href="https://t.me/rockylivetvapp"><img src="https://img.shields.io/badge/TG_Channel-Rocky_Live_TV_App-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="TG Channel 2"/></a>
+<a href="https://t.me/yourrocky320"><img src="https://img.shields.io/badge/TG_Group-Join_Group-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="TG Group"/></a>
 
-- ➪ 𝗙𝗔𝗖𝗘𝗕𝗢𝗢𝗞 :- [𝐑𝐎𝐂𝐊𝐘 𝐂𝐇𝐎𝐖𝐃𝐇𝐔𝐑𝐘](https://www.facebook.com/owner.mcf.rocky.404)
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+</div>
 
-- ➪ 𝗜𝗡𝗦𝗧𝗔𝗚𝗥𝗔𝗠 :- [ROCKY CHOWDHURY ](https://www.instagram.com/rockyvai3733?igsh=b2t5ZTJieDlyYjI1)
+## 🎬 𝐘𝐨𝐮𝐓𝐮𝐛𝐞 𝐂𝐡𝐚𝐧𝐧𝐞𝐥
 
-<img align="center" alt="line" src="https://github.com/DalpatRathore/dalpatrathore/blob/main/assets/images/line-2.svg">
+<div align="center">
 
-<h3><b><i> Contact me in Touch :</i></b></h3>
-<a href="https://github.com/rocky-bot-320"><img align="left" title="Github" alt="Github" width="30px" src="https://cdn.jsdelivr.net/npm/simple-icons@3.0.1/icons/github.svg" /></a>
-<a href="https://www.facebook.com/owner.mcf.rocky.404"><img align="left" title="Facebook" alt="Facebook" width="30px" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/facebook.svg" /></a>
-<a href="https://www.instagram.com/rocky404bot4
-_islam"><img align="left" title="Instagram" alt="Instagram" width="30px" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" /></a>
+<a href="https://youtube.com/@ecf-rocky?si=fDKg0BhHF9m-VanB"><img src="https://img.shields.io/badge/YouTube-ECF_Rocky-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube 1"/></a>
+<a href="https://youtube.com/@red-flag-video-zone?si=mY9R-D0Cxr2TS-Qb"><img src="https://img.shields.io/badge/YouTube-Red_Flag_Video_Zone-CC0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube 2"/></a>
+
+</div>
+
+## 💬 𝐌𝐞𝐬𝐬𝐞𝐧𝐠𝐞𝐫 𝐆𝐫𝐨𝐮𝐩
+
+<div align="center">
+
+<a href="https://m.me/j/MH5Ez6qU4zieumgj/?send_source=gc%3Acopy_invite_link_t"><img src="https://img.shields.io/badge/Messenger_Group-Join_1-0084FF?style=for-the-badge&logo=messenger&logoColor=white" alt="Group 1"/></a>
+<a href="https://m.me/j/6Z86kLLcETxGSgCZ/?send_source=gc%3Acopy_invite_link_t"><img src="https://img.shields.io/badge/Messenger_Group-Join_2-A334FA?style=for-the-badge&logo=messenger&logoColor=white" alt="Group 2"/></a>
+<a href="https://m.me/j/in7mrKSi23BchzrR/?send_source=gc%3Acopy_invite_link_t"><img src="https://img.shields.io/badge/Messenger_Group-Join_3-FF5C87?style=for-the-badge&logo=messenger&logoColor=white" alt="Group 3"/></a>
+
+</div>
+
+<img width="100%" src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" alt="line"/>
+
+## 🛠️ 𝐒𝐭𝐚𝐜𝐤 & 𝐃𝐞𝐯 𝐓𝐨𝐨𝐥𝐬
+
+<div align="center">
+
+**Front-End**
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
+![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=for-the-badge&logo=react&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-3B83F6?style=for-the-badge)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-111111?style=for-the-badge)
+![Radix UI](https://img.shields.io/badge/Radix_UI-4CC38E?style=for-the-badge)
+
+**Back-End & Database**
+
+![Node.js](https://img.shields.io/badge/Node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-404d59?style=for-the-badge&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=for-the-badge&logo=graphql&logoColor=white)
+![Apollo Client](https://img.shields.io/badge/Apollo_Client-311C87?style=for-the-badge&logo=apollo-graphql&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-039BE5?style=for-the-badge&logo=firebase&logoColor=white)
+![Axios](https://img.shields.io/badge/Axios-5A29E4?style=for-the-badge)
+![Strapi](https://img.shields.io/badge/Strapi-8E75FF?style=for-the-badge&logo=strapi&logoColor=white)
+
+**DevOps & Tools**
+
+![Git](https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
+![Canva](https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white)
+
+</div>
+
+## 🏆 𝐆𝐢𝐭𝐇𝐮𝐛 𝐒𝐭𝐚𝐭𝐬
+
+<div align="center">
+
+<img width="48%" src="https://github-readme-stats.vercel.app/api?username=rocky-bot-320&show_icons=true&theme=radical&hide_border=true" alt="stats"/>
+<img width="48%" src="https://github-readme-streak-stats.herokuapp.com/?user=rocky-bot-320&theme=radical&hide_border=true" alt="streak"/>
+
+<br/>
+
+<img width="70%" src="https://github-profile-trophy.vercel.app/?username=rocky-bot-320&theme=dracula&no-frame=true&row=1&column=6" alt="trophies"/>
+
+</div>
+
+<div align="center">
+
+### 💖 𝐓𝐡𝐚𝐧𝐤 𝐘𝐨𝐮 𝐄𝐯𝐞𝐫𝐲𝐨𝐧𝐞 • 𝐋𝐨𝐯𝐞 𝐔 𝐀𝐥𝐥 𝐅𝐫𝐢𝐞𝐧𝐝𝐬 💖
+
+</div>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,20,24,30&height=120&section=footer" alt="footer"/>
