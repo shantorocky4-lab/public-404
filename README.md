@@ -4,7 +4,7 @@
 <div align="center">
 
 <!-- ═══════════════════ BIG TYPING ANIMATION ═══════════════════ -->
-<a href="https://github.com/rocky-bot-320">
+<a href="https://github.com/shantorocky4-lab/public-404.git">
 <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=800&size=34&duration=2800&pause=700&color=FF4D8D&center=true&vCenter=true&width=900&height=80&lines=%F0%9F%8E%80+Assalamu+Alaikum+Everyone+%F0%9F%8E%80;%F0%9F%8C%B7+Welcome+To+My+Cutie+Profile+%F0%9F%8C%B7;%F0%9F%92%96+I+Am+ALVEE+EVAN+ROCKY+%F0%9F%92%96;%F0%9F%92%BB+Passionate+Frontend+Developer+%F0%9F%92%BB;%F0%9F%A4%96+Creator+Of+ROCKY-BOT+Messenger+Bot+%F0%9F%A4%96;%F0%9F%87%A7%F0%9F%87%A9+Proud+Bangladeshi+%F0%9F%87%A7%F0%9F%87%A9;%F0%9F%A5%B0+Thank+You+Everyone+%7C+Love+You+All+%F0%9F%A5%B0" alt="Typing SVG"/>
 </a>
 
@@ -19,7 +19,7 @@
 
 <br/><br/>
 
-<img src="https://komarev.com/ghpvc/?username=rocky-bot-320&label=%F0%9F%91%80%20PROFILE%20VIEWS&color=ff4d8d&style=for-the-badge" alt="views"/>
+<img src="https://komarev.com/ghpvc/?username=shantorocky4-lab&label=%F0%9F%91%80%20PROFILE%20VIEWS&color=ff4d8d&style=for-the-badge" alt="views"/>
 <img src="https://img.shields.io/badge/%F0%9F%87%A7%F0%9F%87%A9-I_AM_BANGLADESHI-006A4E?style=for-the-badge&labelColor=F42A41" alt="bd"/>
 <img src="https://img.shields.io/badge/%F0%9F%8E%80-NOOB_PROGRAMMER-ff69b4?style=for-the-badge" alt="noob"/>
 
@@ -86,7 +86,7 @@
 
 <a href="https://www.facebook.com/owner.mcf.rocky.404"><img src="https://img.shields.io/badge/💖_FACEBOOK-ROCKY_CHOWDHURY-1877F2?style=for-the-badge&logo=facebook&logoColor=white" alt="Facebook"/></a>
 <a href="https://www.instagram.com/rockyvai3733?igsh=b2t5ZTJieDlyYjI1"><img src="https://img.shields.io/badge/🌸_INSTAGRAM-ROCKY_CHOWDHURY-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"/></a>
-<a href="https://github.com/rocky-bot-320"><img src="https://img.shields.io/badge/🦋_GITHUB-ROCKY--BOT--320-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://github.com/shantorocky4-lab/public-404.git"><img src="https://img.shields.io/badge/🦋_GITHUB-SHANTOROCKY4--LAB-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
 
 </div>
 
@@ -189,16 +189,16 @@
 
 <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=800&size=30&duration=2500&pause=600&color=FFB000&center=true&vCenter=true&width=800&height=60&lines=%F0%9F%8F%86+GITHUB+STATISTICS+%F0%9F%8F%86;%E2%9C%A8+MY+CODING+JOURNEY+%E2%9C%A8" alt="stats"/>
 
-<img width="48%" src="https://github-readme-stats.vercel.app/api?username=rocky-bot-320&show_icons=true&theme=radical&hide_border=true&count_private=true" alt="stats"/>
-<img width="48%" src="https://github-readme-streak-stats.herokuapp.com/?user=rocky-bot-320&theme=radical&hide_border=true" alt="streak"/>
+<img width="48%" src="https://github-readme-stats.vercel.app/api?username=shantorocky4-lab&show_icons=true&theme=radical&hide_border=true&count_private=true" alt="stats"/>
+<img width="48%" src="https://github-readme-streak-stats.herokuapp.com/?user=shantorocky4-lab&theme=radical&hide_border=true" alt="streak"/>
 
 <br/>
 
-<img width="60%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rocky-bot-320&layout=compact&theme=radical&hide_border=true" alt="langs"/>
+<img width="60%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=shantorocky4-lab&layout=compact&theme=radical&hide_border=true" alt="langs"/>
 
 <br/>
 
-<img width="90%" src="https://github-profile-trophy.vercel.app/?username=rocky-bot-320&theme=dracula&no-frame=true&row=1&column=6" alt="trophies"/>
+<img width="90%" src="https://github-profile-trophy.vercel.app/?username=shantorocky4-lab&theme=dracula&no-frame=true&row=1&column=6" alt="trophies"/>
 
 </div>
 
